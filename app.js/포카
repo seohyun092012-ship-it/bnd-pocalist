@@ -1,0 +1,84 @@
+const sections = [
+  { title: "WHO! - Crunch ver.", count: 12 },
+  { title: "WHO! - WHO ver.", count: 12 },
+  { title: "WHY.. - Moody ver.", count: 12 },
+  { title: "19.99 - Day ver.", count: 12 },
+  { title: "19.99 - Night ver.", count: 12 },
+  { title: "19.99 - Weverse ver.", count: 12 },
+];
+
+const app = document.getElementById("app");
+
+function loadState(key) {
+  return JSON.parse(localStorage.getItem(key)) || { own: false, wish: false };
+}
+
+function saveState(key, state) {
+  localStorage.setItem(key, JSON.stringify(state));
+}
+
+sections.forEach((section) => {
+  const wrapper = document.createElement("div");
+  wrapper.className = "section";
+
+  const title = document.createElement("div");
+  title.className = "section-title";
+  title.textContent = section.title;
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+
+  for (let i = 0; i < section.count; i++) {
+    const key = `${section.title}-${i}`;
+    const state = loadState(key);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const mark = document.createElement("div");
+    mark.className = "mark";
+    mark.textContent = state.own ? "✔️" : state.wish ? "♥" : "";
+
+    let clickTimer = null;
+
+    card.addEventListener("click", () => {
+      if (clickTimer) return;
+      clickTimer = setTimeout(() => {
+        state.own = !state.own;
+        if (state.own) state.wish = false;
+        mark.textContent = state.own ? "✔️" : "";
+        saveState(key, state);
+        clickTimer = null;
+      }, 250);
+    });
+
+    card.addEventListener("dblclick", () => {
+      clearTimeout(clickTimer);
+      clickTimer = null;
+      state.wish = !state.wish;
+      if (state.wish) state.own = false;
+      mark.textContent = state.wish ? "♥" : "";
+      saveState(key, state);
+    });
+
+    card.appendChild(mark);
+    grid.appendChild(card);
+  }
+
+  wrapper.appendChild(title);
+  wrapper.appendChild(grid);
+  app.appendChild(wrapper);
+});
+
+/* 왼쪽 스크롤 위치 표시 */
+const thumb = document.getElementById("scroll-thumb");
+
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const indicator = document.getElementById("scroll-indicator");
+  const maxMove = indicator.offsetHeight - thumb.offsetHeight;
+
+  const ratio = scrollTop / docHeight;
+  thumb.style.transform = `translateY(${ratio * maxMove}px)`;
+});
