@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+  background: #fafafa;
+  color: #111;
+}
+
+h1 {
+  text-align: center;
+  font-size: 18px;
+  margin: 16px 0;
+}
+
+.section {
+  margin: 20px 12px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: #eaeaea;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mark {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+#scroll-indicator {
+  position: fixed;
+  left: 6px;
+  top: 60px;
+  width: 4px;
+  height: calc(100vh - 120px);
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  z-index: 999;
+}
+
+#scroll-thumb {
+  width: 100%;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+}
